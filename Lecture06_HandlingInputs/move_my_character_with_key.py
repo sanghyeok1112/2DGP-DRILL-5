@@ -17,7 +17,7 @@ action = (
 
 def handle_events():
     global running
-    global dir, last_dir
+    global right_left_dir, top_down_dir, last_dir
 
     events = get_events()
     for event in events:
@@ -25,42 +25,55 @@ def handle_events():
             running = False
         elif event.type == SDL_KEYDOWN:
             if event.key == SDLK_RIGHT:
-                dir += 1
+                right_left_dir = 1
             elif event.key == SDLK_LEFT:
-                dir -= 1
+                right_left_dir = -1
+            elif event.key == SDLK_UP:
+                top_down_dir = 1
+            elif event.key == SDLK_DOWN:
+                top_down_dir = -1
         elif event.type == SDL_KEYUP:
-            if event.key == SDLK_RIGHT:
-                dir += -1
-            elif event.key == SDLK_LEFT:
-                dir += 1
-
+            if event.key == SDLK_RIGHT or event.key == SDLK_LEFT:
+                right_left_dir = 0
+            elif event.key == SDLK_UP or event.key == SDLK_DOWN:
+                top_down_dir = 0
     pass
 
 running = True
 x = 800 // 2
+y = 400 // 2
 frame = 0
-dir = 0
+right_left_dir = 0
+top_down_dir = 0
 last_dir = 1
 
 while running:
     clear_canvas()
     grass.draw(400, 30)
-    if dir < 0:
-        character.clip_draw(*action[frame], x, 90)
+
+    if right_left_dir < 0:
+        character.clip_draw(*action[frame], x, y)
         last_dir = -1
-    elif dir > 0:
-        character.clip_draw(*action[frame + 8], x, 90)
+    elif right_left_dir > 0:
+        character.clip_draw(*action[frame + 8], x, y)
         last_dir = 1
-    elif dir == 0:
+    elif top_down_dir < 0:
+        character.clip_draw(*action[frame], x, y)
+        last_dir = -1
+    elif top_down_dir > 0:
+        character.clip_draw(*action[frame + 8], x, y)
+        last_dir = 1
+    elif right_left_dir == 0:
         if last_dir == -1:
-            character.clip_draw(*action[frame + 16], x, 90)
+            character.clip_draw(*action[frame + 16], x, y)
         elif last_dir == 1:
-            character.clip_draw(*action[frame + 24], x, 90)
+            character.clip_draw(*action[frame + 24], x, y)
 
     update_canvas()
     handle_events()
     frame = (frame + 1) % 8
-    x += dir * 5
+    x += right_left_dir * 5
+    y += top_down_dir * 5
     delay(0.05)
 
 close_canvas()
