@@ -4,8 +4,6 @@ open_canvas()
 character = load_image('animation_sheet.png')
 grass = load_image('TUK_GROUND.png')
 
-sprite_width = 800
-sprite_height = 400
 action = (
     # Left Running 1-8
 ((0, 0, 100, 100), (100, 0, 100, 100), (200, 0, 100, 100), (300, 0, 100, 100),(400, 0, 100, 100), (500, 0, 100, 100), (600, 0, 100, 100), (700, 0, 100, 100),
@@ -45,7 +43,16 @@ dir = 0
 while running:
     clear_canvas()
     grass.draw(400, 30)
-    character.clip_draw(frame * 100, 100 * 1, 100, 100, x, 90)
+    if dir < 0:
+        character.clip_draw(action[0:8], x, 90)
+    elif dir > 0:
+        character.clip_draw(action[9:16], x, 90)
+    elif dir == 0:
+        if frame < 4:
+            character.clip_draw(action[17:24], x, 90)
+        else:
+            character.clip_draw(action[25:32], x, 90)
+
     update_canvas()
     handle_events()
     frame = (frame + 1) % 8
