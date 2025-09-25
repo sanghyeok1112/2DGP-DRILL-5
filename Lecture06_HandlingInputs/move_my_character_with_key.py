@@ -52,9 +52,9 @@ while running:
         character.clip_draw(*action[frame + 8], x, 90)
         last_dir = 1
     elif dir == 0:
-        if last_dir == 1:
+        if last_dir == -1:
             character.clip_draw(*action[frame + 16], x, 90)
-        else:
+        elif last_dir == 1:
             character.clip_draw(*action[frame + 24], x, 90)
 
     update_canvas()
