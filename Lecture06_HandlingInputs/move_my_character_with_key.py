@@ -99,3 +99,4 @@ while running:
     delay(0.05)
 
 close_canvas()
+#Drill #5 제출 - 2022182020 서상혁 - 캐릭터 상하좌우 이동 애니메이션(최대 3점)
