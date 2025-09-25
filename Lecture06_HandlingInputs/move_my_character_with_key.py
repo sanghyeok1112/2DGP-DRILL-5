@@ -41,9 +41,13 @@ def handle_events():
                 top_down_dir = 0
     pass
 
-def is_touching_wall():
 
-    pass
+def is_touching_wall(x, y):
+    if x < 50 or x > 1230:
+        return True
+    if y < 50 or y > 974:
+        return True
+    return False
 
 running = True
 x = 800 // 2
@@ -56,6 +60,16 @@ last_dir = 1
 while running:
     clear_canvas()
     grass.draw(640, 512)
+
+    if right_left_dir != 0:
+        next_x = x + right_left_dir * 10
+        if is_touching_wall(next_x, y) == False:
+            x = next_x
+
+    if top_down_dir != 0:
+        next_y = y + top_down_dir * 10
+        if is_touching_wall(x, next_y) == False:
+            y = next_y
 
     if right_left_dir < 0:
         character.clip_draw(*action[frame], x, y)
@@ -82,8 +96,6 @@ while running:
     update_canvas()
     handle_events()
     frame = (frame + 1) % 8
-    x += right_left_dir * 10
-    y += top_down_dir * 10
     delay(0.05)
 
 close_canvas()
