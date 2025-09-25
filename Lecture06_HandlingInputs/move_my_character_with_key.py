@@ -1,6 +1,8 @@
 from pico2d import *
 
-open_canvas()
+canvas_width = 1280
+canvas_height = 1024
+open_canvas(canvas_width, canvas_height)
 character = load_image('animation_sheet.png')
 grass = load_image('TUK_GROUND.png')
 
@@ -39,6 +41,10 @@ def handle_events():
                 top_down_dir = 0
     pass
 
+def is_touching_wall():
+
+    pass
+
 running = True
 x = 800 // 2
 y = 400 // 2
@@ -49,20 +55,24 @@ last_dir = 1
 
 while running:
     clear_canvas()
-    grass.draw(400, 30)
+    grass.draw(640, 512)
 
     if right_left_dir < 0:
         character.clip_draw(*action[frame], x, y)
         last_dir = -1
+
     elif right_left_dir > 0:
         character.clip_draw(*action[frame + 8], x, y)
         last_dir = 1
+
     elif top_down_dir < 0:
         character.clip_draw(*action[frame], x, y)
         last_dir = -1
+
     elif top_down_dir > 0:
         character.clip_draw(*action[frame + 8], x, y)
         last_dir = 1
+
     elif right_left_dir == 0:
         if last_dir == -1:
             character.clip_draw(*action[frame + 16], x, y)
@@ -72,8 +82,8 @@ while running:
     update_canvas()
     handle_events()
     frame = (frame + 1) % 8
-    x += right_left_dir * 5
-    y += top_down_dir * 5
+    x += right_left_dir * 10
+    y += top_down_dir * 10
     delay(0.05)
 
 close_canvas()
