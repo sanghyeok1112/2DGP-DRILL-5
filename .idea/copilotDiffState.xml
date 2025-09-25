@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CopilotDiffPersistence">
+    <option name="pendingDiffs">
+      <map>
+        <entry key="$PROJECT_DIR$/Lecture06_HandlingInputs/move_my_character_with_key.py">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/Lecture06_HandlingInputs/move_my_character_with_key.py" />
+              <option name="originalContent" value="from pico2d import *&#10;&#10;open_canvas()&#10;close_canvas()" />
+              <option name="updatedContent" value="from pico2d import *&#10;&#10;open_canvas()&#10;close_canvas()" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>
